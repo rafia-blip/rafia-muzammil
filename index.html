@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rafia Muzammil — Digital Marketing & Project Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #F3EFE6;
+      --cream-card: #FAF7F2;
+      --crimson: #7A1C1C;
+      --crimson-dark: #5B1212;
+      --charcoal: #111111;
+      --charcoal-soft: #1B1B1B;
+      --ink: #171717;
+      --muted: #5A5550;
+      --line: rgba(23, 23, 23, 0.14);
+      --line-dark: rgba(243, 239, 230, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Oswald', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(243, 239, 230, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      flex-wrap: wrap;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: var(--cream);
+      display: grid;
+      place-items: center;
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #E8E1D5;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--charcoal);
+      color: var(--cream);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ink);
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .btn-light {
+      background: var(--cream);
+      color: var(--charcoal);
+    }
+
+    .btn-light:hover {
+      background: #ffffff;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 52px 0 44px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 7vw, 82px);
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .role-line {
+      font-size: clamp(14px, 2vw, 18px);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-summary {
+      font-size: 16px;
+      color: #2B2825;
+      max-width: 620px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-box {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .kpi-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Portrait Card */
+    .portrait-card {
+      background: var(--charcoal);
+      color: var(--cream);
+      border-radius: 22px;
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 45px rgba(17, 17, 17, 0.12);
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #231818;
+      position: relative;
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .portrait-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 6px 4px;
+      font-size: 13px;
+      color: rgba(243, 239, 230, 0.85);
+    }
+
+    /* Sections & Tabs */
+    .main-content {
+      padding: 48px 0 64px;
+    }
+
+    .view-panel {
+      display: none;
+    }
+
+    .view-panel.active {
+      display: block;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(32px, 4.5vw, 48px);
+      color: var(--ink);
+    }
+
+    .section-sub {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 15px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .work-card {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .period-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      background: rgba(122, 28, 28, 0.09);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .work-card h3 {
+      font-size: 24px;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .role-meta {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .metric-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .metric-pill {
+      background: var(--charcoal);
+      color: var(--cream);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .bullet-list {
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+      color: #2A2724;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Skills & Toolkit */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--cream-card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--crimson);
+      color: var(--cream);
+      border-color: var(--crimson);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .skill-panel {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .skill-panel h3 {
+      font-size: 21px;
+      margin-bottom: 14px;
+      color: var(--crimson);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: #ECE6DA;
+      color: var(--ink);
+      border: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    /* Profile View */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    .info-box {
+      background: var(--cream-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .info-box h3 {
+      font-size: 22px;
+      margin-bottom: 12px;
+      color: var(--crimson);
+    }
+
+    .edu-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .edu-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 14px;
+    }
+
+    .lang-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Dark Contact Banner & Footer */
+    .dark-band {
+      background: var(--charcoal);
+      color: var(--cream);
+      padding: 56px 0 36px;
+    }
+
+    .contact-card {
+      background: var(--charcoal-soft);
+      border: 1px solid var(--line-dark);
+      border-radius: 22px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .contact-card h2 {
+      font-size: clamp(32px, 4.5vw, 46px);
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .contact-card p {
+      color: rgba(243, 239, 230, 0.8);
+      font-size: 15px;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 12px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-dark);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      color: var(--cream);
+    }
+
+    .copy-btn {
+      background: var(--crimson);
+      color: var(--cream);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      margin-top: 32px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: rgba(243, 239, 230, 0.65);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      max-width: 580px;
+      width: 100%;
+      padding: 28px;
+      border: 1px solid var(--line);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .close-btn {
+      background: #E5DEC9;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .cards-grid,
+      .skills-grid,
+      .profile-grid,
+      .contact-card {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand-mark">
+        <span class="monogram">RM</span>
+        <span>RAFIA MUZAMMIL</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Portfolio Sections">
+        <button class="tab-btn active" data-tab="work">Work &amp; Impact</button>
+        <button class="tab-btn" data-tab="skills">Skills &amp; Toolkit</button>
+        <button class="tab-btn" data-tab="profile">Profile</button>
+      </nav>
+
+      <div class="header-actions">
+        <a id="topLinkedinBtn" href="https://www.linkedin.com/in/rafia-muzammil" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+        <a href="#contact" class="btn btn-primary">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">KARACHI, PAKISTAN • AMEA &amp; GLOBAL MARKETS</div>
+        <h1>RAFIA MUZAMMIL</h1>
+        <div class="role-line">DIGITAL MARKETING &amp; PROJECT MANAGEMENT</div>
+        <p class="hero-summary">
+          Results-driven digital marketing and project management professional with a proven track record of driving engagement, enhancing brand visibility, and optimizing marketing strategies in tech, SaaS, and agency environments.
+        </p>
+
+        <div class="hero-cta-row">
+          <button class="btn btn-primary" onclick="switchTab('work')">Explore Work &amp; Impact</button>
+          <button class="btn btn-outline" onclick="switchTab('skills')">View Skills &amp; Tools</button>
+          <button class="btn btn-outline" onclick="openCustomizeModal()">Customize Photo &amp; Links</button>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="kpi-num">+40%</div>
+            <div class="kpi-label">Brand visibility via social campaigns</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">+35%</div>
+            <div class="kpi-label">Website traffic growth in agency</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">+30%</div>
+            <div class="kpi-label">Engagement &amp; team efficiency</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num">+25%</div>
+            <div class="kpi-label">Customer acquisition in SaaS</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="portrait-card">
+        <div class="portrait-frame">
+          <img id="avatarImg" src="avatar.jpg" alt="Rafia Muzammil illustrated portrait" />
+        </div>
+        <div class="portrait-caption">
+          <span><strong>Rafia Muzammil</strong> — Marketing &amp; PM</span>
+          <a id="cardLinkedinLink" href="https://www.linkedin.com/in/rafia-muzammil" target="_blank" rel="noopener noreferrer" style="color: #F3EFE6; text-decoration: underline;">LinkedIn ↗</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Dynamic Tab Content -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- TAB 1: WORK & IMPACT -->
+      <section id="tab-work" class="view-panel active">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">EXPERIENCE &amp; CAMPAIGN HIGHLIGHTS</div>
+            <h2>WORK &amp; IMPACT</h2>
+          </div>
+          <p class="section-sub">
+            Key roles across enterprise agriculture/AMEA, SaaS, and digital agencies—focused on measurable growth, SEO, automation, and delivery.
+          </p>
+        </div>
+
+        <div class="cards-grid" id="workCardsContainer"></div>
+      </section>
+
+      <!-- TAB 2: SKILLS & TOOLKIT -->
+      <section id="tab-skills" class="view-panel">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">CAPABILITIES &amp; STACK</div>
+            <h2>SKILLS &amp; TOOLKIT</h2>
+          </div>
+          <p class="section-sub">
+            Core marketing strategy, leadership strengths, and martech/project platforms used across campaigns and teams.
+          </p>
+        </div>
+
+        <div class="filter-row">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="marketing">Marketing &amp; Strategy</button>
+          <button class="filter-btn" data-filter="management">Management &amp; Soft Skills</button>
+          <button class="filter-btn" data-filter="tools">Tools &amp; Platforms</button>
+        </div>
+
+        <div class="skills-grid" id="skillsGridContainer"></div>
+      </section>
+
+      <!-- TAB 3: PROFILE -->
+      <section id="tab-profile" class="view-panel">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">BACKGROUND &amp; CREDENTIALS</div>
+            <h2>PROFILE OVERVIEW</h2>
+          </div>
+          <p class="section-sub">
+            Executive summary, academic foundation, languages, and direct contact channels.
+          </p>
+        </div>
+
+        <div class="profile-grid">
+          <div>
+            <div class="info-box">
+              <h3>Professional Summary</h3>
+              <p>
+                Results-driven digital marketing and project management professional with a proven track record of driving engagement, enhancing brand visibility, and optimizing marketing strategies in tech and SaaS environments. Adept at leveraging data-driven insights, SEO, and content marketing to deliver measurable business growth. Passionate about crafting impactful campaigns that align with brand identity and maximize audience reach.
+              </p>
+            </div>
+
+            <div class="info-box">
+              <h3>Education</h3>
+              <div class="edu-item">
+                <strong>PAF-Karachi Institute of Economics and Technology | Karachi</strong>
+                <div class="role-meta">Marketing &amp; Brand • 12/2017</div>
+              </div>
+              <div class="edu-item">
+                <strong>BAMM PECHS Govt. College for Women | Karachi</strong>
+                <div class="role-meta">Psychology, International Relations</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="info-box">
+              <h3>Languages</h3>
+              <div class="lang-row">
+                <strong>English</strong>
+                <span>Fluent</span>
+              </div>
+              <div class="lang-row">
+                <strong>Urdu</strong>
+                <span>Native</span>
+              </div>
+              <div class="lang-row">
+                <strong>Hindi</strong>
+                <span>Conversational</span>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <h3>Direct Links</h3>
+              <p style="margin-bottom: 12px; font-size: 14px; color: var(--muted);">
+                Connect on LinkedIn or reach out directly for digital marketing, CRM/email journeys, or project management opportunities.
+              </p>
+              <a id="profileLinkedinBtn" href="https://www.linkedin.com/in/rafia-muzammil" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open LinkedIn Profile ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Contact & Footer -->
+  <section id="contact" class="dark-band">
+    <div class="container">
+      <div class="contact-card">
+        <div>
+          <div class="eyebrow" style="color: #E58C8C;">LET'S CONNECT</div>
+          <h2>READY TO GROW BRAND IMPACT</h2>
+          <p>
+            Based in Karachi, Pakistan—collaborating across AMEA, North America, and global digital teams.
+          </p>
+        </div>
+
+        <div class="contact-details">
+          <div class="contact-row">
+            <span><strong>Email:</strong> <span id="emailText">imrafiamuzammil@gmail.com</span></span>
+            <button class="copy-btn" onclick="copyText('imrafiamuzammil@gmail.com', this)">Copy</button>
+          </div>
+          <div class="contact-row">
+            <span><strong>Phone:</strong> <span id="phoneText">+923218968780</span></span>
+            <button class="copy-btn" onclick="copyText('+923218968780', this)">Copy</button>
+          </div>
+          <div class="contact-row">
+            <span><strong>LinkedIn:</strong> <a id="footerLinkedinLink" href="https://www.linkedin.com/in/rafia-muzammil" target="_blank" rel="noopener noreferrer" style="color: #F3EFE6;">linkedin.com/in/rafia-muzammil</a></span>
+            <a id="footerLinkedinBtn" href="https://www.linkedin.com/in/rafia-muzammil" target="_blank" rel="noopener noreferrer" class="copy-btn" style="text-decoration: none;">Visit</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="yearSpan"></span> Rafia Muzammil. All rights reserved.</span>
+        <span>Karachi, Pakistan • Digital Marketing &amp; Project Management</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case Study Modal -->
+  <div id="caseModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div id="modalPeriod" class="period-tag" style="display: inline-block; margin-bottom: 6px;"></div>
+          <h3 id="modalTitle" style="font-size: 26px;"></h3>
+          <div id="modalRole" class="role-meta"></div>
+        </div>
+        <button class="close-btn" onclick="closeCaseModal()" aria-label="Close modal">✕</button>
+      </div>
+      <div id="modalMetrics" class="metric-pills" style="margin-bottom: 16px;"></div>
+      <ul id="modalBullets" class="bullet-list" style="margin-bottom: 18px;"></ul>
+      <div id="modalProofNote" style="background: #ECE6DA; padding: 12px 14px; border-radius: 12px; font-size: 13px; color: var(--muted);"></div>
+    </div>
+  </div>
+
+  <!-- Customize Modal -->
+  <div id="customizeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 style="font-size: 24px;">CUSTOMIZE IMAGE &amp; LINKS</h3>
+          <div class="role-meta">Preview changes live in your browser</div>
+        </div>
+        <button class="close-btn" onclick="closeCustomizeModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label for="photoFileInput">Upload Portrait / Illustration (or use <code>avatar.jpg</code> in repo)</label>
+        <input type="file" id="photoFileInput" accept="image/*" />
+      </div>
+
+      <div class="form-group">
+        <label for="linkedinInput">LinkedIn URL</label>
+        <input type="url" id="linkedinInput" value="https://www.linkedin.com/in/rafia-muzammil" />
+      </div>
+
+      <div class="form-group">
+        <label for="proofNoteInput">Case Study / Campaign Proof Note</label>
+        <textarea id="proofNoteInput" rows="2">Add campaign URLs, decks, or sample metrics here when sharing case studies.</textarea>
+      </div>
+
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px;">
+        <button class="btn btn-outline" onclick="closeCustomizeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="applyCustomization()">Save Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const workItems = [
+      {
+        company: "Syngenta Australia and New Zealand",
+        location: "Pakistan, Karachi",
+        role: "Digital Marketing Associate - AMEA",
+        period: "01/2024 - Present",
+        metrics: ["+30% User Engagement", "+40% Brand Visibility", "+20% Email Open Rates"],
+        bullets: [
+          "Spearheaded website management and content optimization, increasing user engagement by 30%.",
+          "Led SEO strategies, improving search rankings and organic traffic.",
+          "Designed and executed social media campaigns, boosting brand visibility by 40%.",
+          "Analyzed campaign performance and influencer outreach to enhance digital marketing strategies.",
+          "Created and scheduled targeted email marketing campaigns, improving open rates by 20%."
+        ],
+        proof: "AMEA regional digital execution across web, SEO, social, influencer outreach, and email automation."
+      },
+      {
+        company: "TruveAI (SaaS Company)",
+        location: "GA, Atlanta",
+        role: "Sr. Marketing Specialist",
+        period: "11/2022 - 11/2023",
+        metrics: ["+25% Customer Acquisition", "UI/UX & SEO Web", "Churn Insights"],
+        bullets: [
+          "Developed integrated marketing strategies, increasing customer acquisition by 25%.",
+          "Led website development projects focusing on UI/UX and SEO optimization.",
+          "Provided data-driven insights to optimize marketing efforts and reduce churn.",
+          "Managed cross-functional collaboration, enhancing brand reach and strategic partnerships."
+        ],
+        proof: "SaaS growth, web UI/UX + SEO alignment, retention analytics, and partner marketing."
+      },
+      {
+        company: "Notice U Marketing (Digital Agency)",
+        location: "NV, Las Vegas",
+        role: "Project Manager",
+        period: "02/2022 - 04/2023",
+        metrics: ["On-Time & On-Budget", "+30% Team Efficiency", "Cost-Effective Delivery"],
+        bullets: [
+          "Directed multiple digital marketing projects, ensuring on-time and on-budget delivery.",
+          "Developed project roadmaps and streamlined workflows, improving team efficiency by 30%.",
+          "Implemented cost-effective solutions, reducing project expenses while maintaining quality."
+        ],
+        proof: "Agency delivery governance, roadmap planning, and operational workflow optimization."
+      },
+      {
+        company: "Yell High (Digital Agency)",
+        location: "Pakistan, Karachi",
+        role: "Marketing Manager",
+        period: "01/2019 - 01/2022",
+        metrics: ["+35% Website Traffic", "Paid Ads & ROI", "Audience Segmentation"],
+        bullets: [
+          "Designed and executed content strategies, increasing website traffic by 35%.",
+          "Managed paid digital campaigns (Google Ads, Facebook, YouTube), achieving higher ROI.",
+          "Led target market research, optimizing advertising spend and audience segmentation."
+        ],
+        proof: "Full-funnel content growth, multi-channel paid acquisition, and audience research."
+      }
+    ];
+
+    const skillGroups = [
+      {
+        category: "marketing",
+        title: "Marketing & Strategy",
+        items: [
+          "Digital Marketing & SEO",
+          "Email Marketing & Automation",
+          "Marketing Automation & CRM",
+          "Content Creation & Copywriting",
+          "Data Analysis & Performance Metrics"
+        ]
+      },
+      {
+        category: "management",
+        title: "Management & Soft Skills",
+        items: [
+          "Project Management",
+          "Adaptability",
+          "Decision Making",
+          "Teamwork Skills",
+          "Time Management",
+          "Ability to Multitask",
+          "Ability to Work Under Pressure"
+        ]
+      },
+      {
+        category: "tools",
+        title: "Tools & Platforms",
+        items: [
+          "Salesforce", "HubSpot", "Mailchimp",
+          "Google Analytics", "SEMrush", "Ahrefs",
+          "Canva", "WordPress", "Drupal", "Hootsuite",
+          "ClickUp", "Asana", "Teamwork", "Notion",
+          "Emplify", "SproutSocial",
+          "Microsoft Teams", "Slack", "Zoom", "Google"
+        ]
+      }
+    ];
+
+    let customProofNote = "Add campaign URLs, decks, or sample metrics here when sharing case studies.";
+
+    function renderWorkCards() {
+      const container = document.getElementById("workCardsContainer");
+      container.innerHTML = workItems.map((item, idx) => `
+        <article class="work-card">
+          <div>
+            <div class="card-top">
+              <div>
+                <div class="role-meta">${item.location}</div>
+                <h3>${item.company}</h3>
+                <div class="role-meta"><strong>${item.role}</strong></div>
+              </div>
+              <span class="period-tag">${item.period}</span>
+            </div>
+
+            <div class="metric-pills" style="margin: 14px 0;">
+              ${item.metrics.map(m => `<span class="metric-pill">${m}</span>`).join("")}
+            </div>
+
+            <ul class="bullet-list">
+              ${item.bullets.map(b => `<li>${b}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="card-footer">
+            <span style="font-size: 12px; color: var(--muted);">Case study &amp; role summary</span>
+            <button class="link-btn" onclick="openCaseModal(${idx})">View Details →</button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderSkills(filter = "all") {
+      const container = document.getElementById("skillsGridContainer");
+      const filtered = filter === "all" ? skillGroups : skillGroups.filter(g => g.category === filter);
+      container.innerHTML = filtered.map(group => `
+        <div class="skill-panel">
+          <h3>${group.title}</h3>
+          <div class="chip-wrap">
+            ${group.items.map(skill => `<span class="chip">${skill}</span>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".view-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `tab-${tabName}`);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderSkills(btn.dataset.filter);
+      });
+    });
+
+    function openCaseModal(index) {
+      const item = workItems[index];
+      document.getElementById("modalPeriod").textContent = item.period;
+      document.getElementById("modalTitle").textContent = item.company;
+      document.getElementById("modalRole").textContent = `${item.role} • ${item.location}`;
+      document.getElementById("modalMetrics").innerHTML = item.metrics.map(m => `<span class="metric-pill">${m}</span>`).join("");
+      document.getElementById("modalBullets").innerHTML = item.bullets.map(b => `<li>${b}</li>`).join("");
+      document.getElementById("modalProofNote").textContent = `${item.proof} (${customProofNote})`;
+      document.getElementById("caseModal").classList.add("open");
+    }
+
+    function closeCaseModal() {
+      document.getElementById("caseModal").classList.remove("open");
+    }
+
+    function openCustomizeModal() {
+      document.getElementById("customizeModal").classList.add("open");
+    }
+
+    function closeCustomizeModal() {
+      document.getElementById("customizeModal").classList.remove("open");
+    }
+
+    function applyCustomization() {
+      const linkedinVal = document.getElementById("linkedinInput").value.trim();
+      const proofVal = document.getElementById("proofNoteInput").value.trim();
+      const fileInput = document.getElementById("photoFileInput");
+
+      if (linkedinVal) {
+        ["topLinkedinBtn", "cardLinkedinLink", "profileLinkedinBtn", "footerLinkedinLink", "footerLinkedinBtn"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.href = linkedinVal;
+        });
+        const footerTextLink = document.getElementById("footerLinkedinLink");
+        if (footerTextLink) {
+          footerTextLink.textContent = linkedinVal.replace(/^https?:\/\/(www\.)?/, "");
+        }
+      }
+
+      if (proofVal) {
+        customProofNote = proofVal;
+      }
+
+      if (fileInput.files && fileInput.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          document.getElementById("avatarImg").src = e.target.result;
+        };
+        reader.readAsDataURL(fileInput.files[0]);
+      }
+
+      closeCustomizeModal();
+    }
+
+    function copyText(value, btn) {
+      navigator.clipboard.writeText(value).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      });
+    }
+
+    document.getElementById("yearSpan").textContent = new Date().getFullYear();
+    renderWorkCards();
+    renderSkills("all");
+  </script>
+</body>
+</html>
